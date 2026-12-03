@@ -1,0 +1,22 @@
+{
+  "name": "storyreel-film",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "stills": "node scripts/stills.mjs",
+    "voice": "node scripts/voice.mjs",
+    "render": "remotion render Main-16x9 ../out/video-16x9.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

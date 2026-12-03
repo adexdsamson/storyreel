@@ -1,0 +1,5 @@
+__pycache__/
+node_modules/
+.voice-cache/
+*.mp4
+*.wav
