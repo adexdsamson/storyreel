@@ -15,6 +15,9 @@ What makes a product film feel premium is mostly restraint and timing, not effec
 
 ---
 
+## 0. Start from a named look
+Pick the film's look from [looks.md](looks.md) before any of the rules below. They describe craft that holds in every look; the look supplies the specific palette, type, motion speed, transitions and texture.
+
 ## 1. Restraint
 - **One object carries the film.** In one film's second version, one project card morphed between views instead of a new white box every few seconds. Continuity reads as craft.
 - **One accent colour**, only for the payoff word, the key number and the logo.

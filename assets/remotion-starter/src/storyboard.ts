@@ -53,6 +53,7 @@ export type Storyboard = {
 	fps: number;
 	formats: Record<string, [number, number]>;
 	brand: Brand;
+	look?: {name?: string; avoid?: string[]; film?: {grain?: number; vignette?: number; leak?: number; warmth?: number; contrast?: number; saturate?: number}} | null;
 	disclaimer?: string | null;
 	music?: {src: string; volume?: number; startAt?: number; credit?: string} | null;
 	voice?: {engine?: string; voice?: string; speed?: number} | null;

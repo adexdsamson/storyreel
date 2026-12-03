@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Sequence, Series, staticFile, useCurrentFrame, useV
 import {Background} from './components/Background';
 import {Captions} from './components/Captions';
 import {Disclaimer} from './components/Disclaimer';
+import {FilmOverlay, Graded} from './components/FilmLook';
 import {loadFonts} from './fonts';
 import {SceneShell} from './scenes/SceneShell';
 import {sb, sceneStarts, toFrames, totalSeconds, VOICE_LEAD} from './storyboard';
@@ -43,14 +44,17 @@ export const Video: React.FC = () => {
 	const starts = sceneStarts();
 	return (
 		<AbsoluteFill style={{backgroundColor: sb.brand.bg}}>
-			<Background frame={frame} />
-			<Series>
-				{sb.scenes.map((scene) => (
-					<Series.Sequence key={scene.id} name={scene.id} durationInFrames={toFrames(scene.duration)}>
-						<SceneShell scene={scene} />
-					</Series.Sequence>
-				))}
-			</Series>
+			<Graded>
+				<Background frame={frame} />
+				<Series>
+					{sb.scenes.map((scene) => (
+						<Series.Sequence key={scene.id} name={scene.id} durationInFrames={toFrames(scene.duration)}>
+							<SceneShell scene={scene} />
+						</Series.Sequence>
+					))}
+				</Series>
+			</Graded>
+			<FilmOverlay />
 
 			<MusicBed />
 

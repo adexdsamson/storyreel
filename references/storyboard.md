@@ -40,6 +40,11 @@ Write the JSON first, then the markdown from it, so they never disagree. When th
     "uiFont": "Inter",                   // the product's own UI font
     "logo": "logo.svg"                   // file in remotion/public/
   },
+  "look": {                              // a named look from looks.md, plus the starter's film layer
+    "name": "keynote-dark",
+    "avoid": ["purple gradient blobs", "glassmorphism", "sparkles"],
+    "film": { "grain": 0.04, "vignette": 0.35, "leak": 0, "warmth": 0, "contrast": 1, "saturate": 1 }   // omit "film" for a clean digital look
+  },
   "disclaimer": "Screens simulated. Sequence shortened.",   // or null
   "music": { "src": "music/track.mp3", "volume": 0.32, "startAt": 0, "credit": "Track by Artist (CC BY 4.0)" },
   "voice": null,                         // narrated: { "engine": "kokoro", "voice": "af_heart", "speed": 0.95 }
@@ -88,7 +93,7 @@ Times inside `props` (`camera`, `cursor`, `callout.at`, `sfx.at`) are **seconds 
 
 **Format:** 1920×1080 master + 9:16, 30 fps, ~30 s. Music and on-screen type, no narration.
 **Template:** Feature spotlight · **Message:** "Catch contract risks before you sign."
-**Look:** near-black navy, one gold accent, Inter 800 headlines of 2–5 words, product UI on a soft angled panel.
+**Look:** keynote-dark (looks.md): near-black navy, one gold accent, Inter 800 headlines of 2–5 words, product UI on a soft angled panel. **Avoid:** purple gradient blobs, glassmorphism, sparkles.
 **Reference:** pacing only, from <link> (see references/<name>-breakdown.md). Nothing copied from its brand or wording.
 **Disclaimer, on screen throughout:** "Screens simulated."
 
@@ -115,6 +120,11 @@ Music: <track> by <artist>, <licence>. UI sounds: Kenney (CC0). Voice: <engine/v
 
 **Kept off screen:** people's names, …
 **Assumed (needs your OK):** scene 4 picture, …
+
+## Revisions
+### v2 (from: "the middle drags, and the end feels weak")
+1. Scene 4 "moment": 6.5 → 5.0 s; camera push starts at 1.8 s (was 2.2 s)
+2. …
 ```
 
 ## 3. Rules a good board follows

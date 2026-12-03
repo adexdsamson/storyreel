@@ -24,6 +24,11 @@
 		"name": "Acme",
 		"fontFiles": []
 	},
+	"look": {
+		"name": "keynote-dark",
+		"avoid": ["purple gradient blobs", "glassmorphism", "sparkles", "typewriter headlines"],
+		"film": {"grain": 0.05, "vignette": 0.3, "leak": 0, "warmth": 0, "contrast": 1.03, "saturate": 1}
+	},
 	"disclaimer": "Screens simulated. Demo data.",
 	"music": null,
 	"voice": null,

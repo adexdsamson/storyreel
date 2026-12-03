@@ -12,7 +12,7 @@ The aim is a shared understanding of the film before anything is built. It's ada
 
 ## 1. How to ask
 
-**Look first, ask second.** Before each round, check whether the repo, the site, the reference video or an earlier answer already settles the question. If it does, don't ask. Mention what you found in the next question instead ("Your theme uses Inter and #2A4467, so I've assumed those").
+**Look first, ask second.** Before each round, check whether `video/STUDIO.md`, the repo, the site, the reference video or an earlier answer already settles the question. Anything in `STUDIO.md` is settled brand taste: don't re-ask it unless this film needs to break a rule, and then ask about that one rule. If it does, don't ask. Mention what you found in the next question instead ("Your theme uses Inter and #2A4467, so I've assumed those").
 
 **Rounds of 1–3 questions.** Put questions in the same round only when they don't depend on each other. "Who is it for?" and "Where will it be posted?" can share a round. "Which template?" has to wait for "What's the one message?".
 
@@ -58,7 +58,8 @@ Ask in this order. Skip anything already answered. These are prompts for you, no
 - **Narrated or not**: narrated suits explainers, demos and sales use, and needs sound on. Non-narrated suits feeds, launches and keynote-style reveals, and must work muted. If narrated: AI voice (Kokoro, free and local) or their own recording.
 
 ### Round D: look and sound
-- **Tone**: polished/keynote, warm/friendly, bold/energetic, calm/premium, playful. Preview each as a frame mock.
+- **Look** (taste): offer 2–3 **named looks** from looks.md that fit the goal and brand (e.g. keynote-dark, editorial-serif, light-airy), each previewed as a frame mock with its palette, type and motion in one line. Never offer bare adjectives like "cinematic" or "premium". Skip if `STUDIO.md` has a house look.
+- **Avoid by name** (`multiSelect`): show the "defaults to avoid" list from looks.md and let the user tick what to rule out, plus anything they type. These go into the brief and later into `STUDIO.md`.
 - **Brand**: confirm what phase 0 found (colours, fonts, logo). Ask only for what's missing.
 - **Product visuals**: rebuilt UI in code (crisp, controllable, no private data; recommended), real screenshots or recordings (authentic, but data has to be cleaned), or a mix.
 - **Music feel** (taste): from /brag's library or the user's own track, with the licence noted.
@@ -101,6 +102,10 @@ Date: YYYY-MM-DD · Status: locked | open questions remain
 | 2 | One message | "Catch contract risks before you sign." | User's pick from 3 | close call |
 | 3 | Narrated | No, music + type | Plays muted in LinkedIn feed | close call |
 | … | | | | |
+
+## Look
+- Named look: keynote-dark (with brand accent #… and Manrope headlines)
+- Avoid by name: purple gradient blobs, glassmorphism, sparkles, typewriter headlines
 
 ## Proof and claims
 - Can show: …

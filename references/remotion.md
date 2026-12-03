@@ -39,7 +39,7 @@ remotion/
     fonts.ts               local font loading
     lib/ease.ts            easing curves and the enter/exit helpers
     lib/layout.ts          scale factors so one layout works in 16:9, 1:1, 4:5 and 9:16
-    components/            Headline, DeviceFrame, Cursor, Callout, Disclaimer, Captions, Background
+    components/            Headline, DeviceFrame, Cursor, Callout, Disclaimer, Captions, Background, FilmLook
     scenes/                TitleScene, UIScene, StatScene, QuoteScene, LogoScene, registry.ts (custom scenes)
     ui/                    your rebuilt product screens + registry.ts
   scripts/voice.mjs        narration (see narration.md)
@@ -86,6 +86,11 @@ Screen recordings (`<Video>` from `@remotion/media`, or `OffthreadVideo` on olde
 ## 5. Performance and gotchas
 
 - All animation comes from `useCurrentFrame()` with `interpolate`/`spring`. **Never CSS transitions or animations**: they don't render frame-accurately.
+- **The film layer** (`look.film`: grain, vignette, light leak, grade) is drawn by `src/components/FilmLook.tsx`. Grain is an SVG noise filter re-seeded every frame at half resolution; the grade is a CSS filter over the whole frame. Measured on a 1080p test: about +50% render time, and grain makes files far bigger because encoders can't compress random noise. A 3 s clip was 0.2 MB clean, 7.2 MB with grain at `--crf=18`, 0.8 MB at `--crf=23`, and at `--crf=26` the grain was smoothed away entirely. So:
+  - with grain, render at `--crf=22` or `23` (grain survives, size stays sane);
+  - for social feeds, keep grain ≤ 0.05 or off: platforms re-compress and smear it into blotches;
+  - keep stronger grain for site heroes, events and downloads, where the file plays as delivered.
+  Captions and the disclaimer sit above the film layer, so they stay crisp.
 - Heavy `box-shadow`, `filter: blur()`, big gradients and backdrop filters are slow without a GPU. Use them sparingly, or bake them into images.
 - `--concurrency`: run `npx remotion benchmark` once to pick it; half your CPU cores is a safe start.
 - JPEG frames (the starter default) render faster than PNG; use PNG only for transparency.

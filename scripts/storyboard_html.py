@@ -117,6 +117,11 @@ def build(sb, stills=None):
     head = [f'<b>Template</b> {esc(sb.get("template", "custom"))}', f'<b>Length</b> {total:.1f}s'
             + (f' (target {sb["targetDuration"]}s)' if sb.get("targetDuration") else ""),
             f'<b>Formats</b> {esc(fmt)}', f'<b>Narrated</b> {"yes · " + esc(voice.get("voice", "")) if sb.get("narrated") else "no"}']
+    look = sb.get("look") or {}
+    if look.get("name"):
+        head.append(f'<b>Look</b> {esc(look["name"])}')
+    if look.get("avoid"):
+        head.append(f'<b>Avoid</b> {esc(", ".join(look["avoid"]))}')
     if music.get("credit") or music.get("src"):
         head.append(f'<b>Music</b> {esc(music.get("credit") or Path(music["src"]).name)}')
     if disc:
